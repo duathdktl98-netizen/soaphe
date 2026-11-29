@@ -1,0 +1,145 @@
+/* SOAPHE 메인 페이지 — Figma "메인수정" (1920px 기준)
+   Soap & Scent 화살표, In Your Space 숫자 버튼만 동작하고
+   나머지 버튼·링크는 모양만 구현했습니다. */
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.page{width:1920px;position:relative;font-family:Pretendard,sans-serif;color:#22201d;zoom:var(--z,1)}
+.abs{position:absolute}
+.nw{white-space:nowrap}
+.rb{font-family:Roboto,sans-serif;font-variation-settings:"wdth" 100}
+.u{text-decoration:underline;text-decoration-thickness:from-font}
+img{display:block}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{position:relative;overflow:hidden}
+
+/* Hero */
+.hero{height:1071px;background:#ced4da}
+.hero-row{left:169px;top:501px;display:flex;gap:328px;align-items:center;color:#fff}
+.hero-row p{font-size:24px;line-height:34px}
+.header{left:0;top:0;width:1920px;height:70px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;filter:drop-shadow(0 1px 2px rgba(0,0,0,.04))}
+.nav{display:flex;gap:14px;align-items:center;color:#fff}
+.nav span{padding:6px 8px;font-size:13.2px;line-height:18.9px}
+.nav .quiz{border:1px solid #fff;border-radius:55px;padding:4px 16px;font-size:12px;line-height:13px;font-weight:600}
+
+/* Story */
+.story{height:1089px;background:#fff}
+.story .t14{font-size:14px;line-height:26.25px;white-space:nowrap}
+
+/* Set */
+.set{background:#fff;padding:150px 80px}
+.set-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #666;padding-bottom:30px;font-size:24px;line-height:25.5px}
+.cards{display:flex;gap:80px;margin-top:150px}
+.card{flex:1 0 0;display:flex;flex-direction:column;gap:18px}
+.card .ph{height:638.889px;background:#c2c2c2;position:relative;overflow:hidden}
+.card h3{font-weight:400;font-size:16px;line-height:29.7px;color:#22201e;padding-bottom:.69px}
+.card .desc{text-align:right;font-size:12.7px;line-height:22.28px;color:#22201e;margin-top:8px;white-space:pre}
+
+/* Soap */
+.soap{height:1169px}
+.soap-in{left:80px;top:150px;width:1760px;color:#fff}
+.soap-in .lbl{font-size:16px}
+.soap-row{display:flex;align-items:center;justify-content:space-between;height:686px}
+.soap-info{display:flex;gap:180px;align-items:center;width:624px}
+.soap-info .nm{font-size:20px}
+.soap-info .notes{font-size:14px;line-height:20.25px}
+.soap-ph{width:549px;height:686px;position:relative;background:#c2c2c2}
+.soap .cart{font-size:16px}
+.arr{width:24px;height:24px;fill:#fff}
+.arr.l{transform:scaleX(-1)}
+.arrbtn{background:none;border:0;padding:0;cursor:pointer;display:flex;line-height:0}
+.arrbtn:focus-visible,.sp-idx button:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.slide[hidden]{display:none}
+/* Motion */
+.hero{background:#fff}
+.hero>.cover{clip-path:inset(0)}
+.js .hero>.cover{clip-path:inset(22% 26%)}
+.js .hero .header,.js .hero .hero-row{opacity:0}
+.js .hero.play>.cover{animation:heroGrow 1.6s cubic-bezier(.65,0,.35,1) .2s forwards}
+.js .hero.play .header,.js .hero.play .hero-row{animation:fadeIn .9s ease-out 1.6s forwards}
+@keyframes heroGrow{to{clip-path:inset(0)}}
+@keyframes fadeIn{to{opacity:1}}
+.js [data-rv]{opacity:0;transform:translateY(40px)}
+.js [data-rv].in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.js [data-set].in{transition-duration:1.5s,1.5s}
+.zoom img{transform:scale(var(--s,1));will-change:transform}
+/* In Your Space */
+.sp-line{transform:scaleX(0);transform-origin:left center}
+#spaces.in .sp-line{transform:scaleX(1);transition:transform 1.2s cubic-bezier(.65,0,.35,1) var(--d,0s)}
+.sp-img .under{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-img .cur{opacity:0;transform:scale(1.04)}
+.space.play .sp-img .cur{opacity:1;transform:none;transition:opacity .8s ease-out,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.js .sp-side [data-ln]{opacity:0;transform:translateY(12px)}
+.space.play .sp-side [data-ln]{opacity:1;transform:none;transition:opacity .6s ease-out var(--d,0s),transform .6s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+/* Gift */
+.js .gift .g-card{opacity:0;transform:translateX(-140px) rotate(-4deg)}
+.js .gift [data-g]{opacity:0;transform:translateY(24px)}
+.js .gift .g-line{transform:scaleX(0);transform-origin:left center}
+.gift.in .g-card{opacity:1;transform:none;transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.gift.in [data-g]{opacity:1;transform:none;transition:opacity .8s ease-out var(--d),transform .8s cubic-bezier(.22,1,.36,1) var(--d)}
+.gift.in .g-line{transform:scaleX(1);transition:transform 1s cubic-bezier(.65,0,.35,1) .9s}
+@media (prefers-reduced-motion:reduce){
+  .js .hero>.cover,.js .hero .header,.js .hero .hero-row,.js .hero.play>.cover,.js .hero.play .header,.js .hero.play .hero-row{animation:none;clip-path:none;opacity:1}
+  .js [data-rv]{opacity:1;transform:none;transition:none}
+  .zoom img{transform:none}
+  .sp-line,.js .sp-side [data-ln],.sp-img .cur,.js .gift .g-card,.js .gift [data-g],.js .gift .g-line{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* Materials */
+.mat{height:2013px;background:#fff}
+.mat .ph{width:455px;height:533px;top:251px;overflow:hidden}
+.hl{left:0;width:1920px;height:1px;background:#b3b3b3}
+.mrow{display:flex;align-items:flex-start}
+.mname{white-space:nowrap;display:flex;gap:16px;align-items:center;position:relative;font-weight:600;font-size:40px}
+.mname i{position:absolute;width:6px;height:6px;background:#22201d;top:32px}
+.mdesc{font-size:32px;white-space:pre;line-height:normal}
+
+/* Space */
+.space{height:1181px;background:#fff}
+.sp-title{font-size:40px;top:193px}
+.sp-row{left:142px;top:418px;display:flex;gap:200px;align-items:flex-end}
+.sp-idx{display:flex;gap:16px;font-size:20px;color:#666}
+.sp-idx button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:24px}
+.sp-idx .on{color:#22201d}
+.sp-img{width:1057px;height:665px;position:relative;overflow:hidden;background:#c2c2c2}
+.sp-side{display:flex;flex-direction:column;gap:380px;height:665px;margin-left:60px}
+.sp-side .ix{font-size:20px;line-height:24px}
+.sp-side .tag{font-size:16px;line-height:19px}
+.sp-side ul{list-style:none;margin-top:20px;font-size:14px;line-height:21.7px;color:#666;white-space:nowrap}
+
+/* Uses */
+.uses{height:1199px;background:#fefefe}
+.uses .ph{background:#c2c2c2;overflow:hidden}
+.uses .cap{font-size:14px}
+
+/* Gift */
+.gift{height:788px;background:#e7e0ce}
+
+/* Finder */
+.finder{height:434px;color:#fff}
+.finder .ov{inset:0;background:rgba(0,0,0,.35)}
+.finder .box{left:558px;top:131px;width:760px;height:194.335px;padding-top:2.5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.finder .btn{border:1px solid #fff;border-radius:30px;padding:10px 20px;font-size:14px;font-weight:500}
+
+/* Form */
+.form{background:#fffdfc;padding:150px 80px;height:562px}
+.form-in{display:flex;gap:500px;align-items:flex-start}
+.fcol{display:flex;flex-direction:column;gap:50px;width:300px}
+.field .k{font-size:16px;color:#222}
+.field .v{font-size:14px;color:#666;margin-top:12px;padding-bottom:6px;border-bottom:1px solid #a0a0a0;display:flex;justify-content:space-between;align-items:flex-start}
+
+/* FAQ */
+.faq{background:#fff9f2;padding:150px 80px;height:687.5px}
+.faq h2{font-weight:400;font-size:20px;text-align:center;padding-top:2.5px}
+.faq-list{margin-top:100px;border-top:1px solid #dedede}
+.faq-item{border-bottom:1px solid #e2e2e2;padding:22px 14px;display:flex;justify-content:space-between;align-items:center}
+.faq-item .q{font-size:16px;color:#111}
+.faq-item .p{font-family:"IBM Plex Mono",monospace;font-size:20px;line-height:20px;color:#666}
+
+/* Footer */
+.footer{background:#432d1a;padding:150px 80px;height:484px;color:#fff}
+.foot-in{display:flex;gap:500px;align-items:flex-start}
+.fcols{display:flex;gap:100px;white-space:nowrap}
+.fcols h4{font-weight:400;font-size:16px}
+.fcols ul{list-style:none;margin-top:36px;font-size:14px;display:flex;flex-direction:column;gap:24px}

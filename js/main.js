@@ -89,7 +89,7 @@
   const setTrigger = document.querySelector(".cards");
   if (reduce) setCards.forEach(c => c.classList.add("in")); else { setIO.observe(setTrigger); setOut.observe(document.querySelector(".cards")); }
 
-  // Beyond Its Purpose: 들어올 때마다 사진 순서를 무작위로
+  // Beyond Its Purpose: 섹션이 2/3쯤 보이면 시작, 들어올 때마다 사진 순서를 무작위로
   // In Your Space: 들어올 때 선 그리기 + 사진·목록 등장
   const spaceIO = new IntersectionObserver(([e]) => {
     const cur = [...spaceWrap.querySelectorAll(".slide")].find(x => !x.hidden);
@@ -106,6 +106,20 @@
   }, {threshold: [0, .3]});
   reduce ? gift.classList.add("in") : giftIO.observe(gift);
 
+  // Soap & Scent: 섹션이 2/3쯤 보이면 오른쪽으로 살짝 이동 후 복귀 (벗어났다 돌아오면 다시)
+  const soapIO = new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio >= .66) { if (!soapWrap.classList.contains("nudged")) soapWrap.classList.add("nudge"); }
+    else if (!e.isIntersecting) soapWrap.classList.remove("nudge", "nudged");
+  }, {threshold: [0, .66]});
+  if (!reduce) soapIO.observe(soapWrap.querySelector(".soap"));
+  // 한 번 재생이 끝나면 멈춤 (화살표로 넘길 때는 재생 안 함)
+  soapWrap.addEventListener("animationend", e => {
+    if (e.animationName === "soapNudge") soapWrap.classList.replace("nudge", "nudged");
+  });
+  soapWrap.addEventListener("click", e => {
+    if (e.target.closest("[data-dir]")) soapIO.disconnect(), soapIO.observe(soapWrap.querySelector(".soap:not([hidden])"));
+  });
+
   const usesSec = document.querySelector(".uses");
   const usePics = [...usesSec.querySelectorAll(".ph[data-use]")];
   const useCaps = [...usesSec.querySelectorAll(".cap[data-use]")];
@@ -119,9 +133,9 @@
     [...usePics, ...useCaps].forEach(el => el.classList.add("in"));
   };
   const usesIO = new IntersectionObserver(([e]) => {
-    if (e.intersectionRatio >= .25) { if (!usePics[0].classList.contains("in")) playUses(); }
+    if (e.intersectionRatio >= .66) { if (!usePics[0].classList.contains("in")) playUses(); }
     else if (!e.isIntersecting) [...usePics, ...useCaps].forEach(el => el.classList.remove("in"));
-  }, {threshold: [0, .25]});
+  }, {threshold: [0, .66]});
   if (reduce) [...usePics, ...useCaps].forEach(el => el.classList.add("in")); else usesIO.observe(usesSec);
   const hero = document.querySelector(".hero");
   const heroIO = new IntersectionObserver(([e]) => {

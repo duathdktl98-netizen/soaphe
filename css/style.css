@@ -64,6 +64,9 @@ section{position:relative;overflow:hidden}
 .js [data-rv].in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0s)}
 .js [data-set].in{transition-duration:1.5s,1.5s}
 .zoom img{transform:scale(var(--s,1));will-change:transform}
+/* Soap & Scent: 2/3쯤 보이면 오른쪽으로 살짝 밀렸다가 제자리로 */
+#soaps.nudge .soap-in{animation:soapNudge 1.4s cubic-bezier(.45,0,.2,1)}
+@keyframes soapNudge{0%{transform:none}35%{transform:translateX(48px)}100%{transform:none}}
 /* In Your Space */
 .sp-line{transform:scaleX(0);transform-origin:left center}
 #spaces.in .sp-line{transform:scaleX(1);transition:transform 1.2s cubic-bezier(.65,0,.35,1) var(--d,0s)}
@@ -83,6 +86,7 @@ section{position:relative;overflow:hidden}
   .js .hero>.cover,.js .hero .header,.js .hero .hero-row,.js .hero.play>.cover,.js .hero.play .header,.js .hero.play .hero-row{animation:none;clip-path:none;opacity:1}
   .js [data-rv]{opacity:1;transform:none;transition:none}
   .zoom img{transform:none}
+  #soaps.nudge .soap-in{animation:none}
   .sp-line,.js .sp-side [data-ln],.sp-img .cur,.js .gift .g-card,.js .gift [data-g],.js .gift .g-line{opacity:1!important;transform:none!important;transition:none!important}
 }
 

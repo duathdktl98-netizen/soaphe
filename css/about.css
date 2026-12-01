@@ -90,6 +90,10 @@
 .js .ab-num{opacity:0;filter:blur(10px)}
 .ab-band.in .ab-num{opacity:1;filter:none;transition:opacity 1.2s ease-out .15s,filter 1.4s ease-out .15s}
 
+/* 챕터 본문 작은 사진: 작게 보였다가 원래 크기로 커짐 */
+.js .grow{opacity:0;transform:scale(.6)}
+.in .grow{opacity:1;transform:none;transition:opacity .8s ease-out var(--d,0s),transform 1.4s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+
 /* 챕터 본문 큰 사진: 아래에서 위로 커튼이 걷힘 */
 .js .ab-ch-side{clip-path:inset(100% 0 0 0)}
 .ab-ch.in .ab-ch-side{clip-path:inset(0);transition:clip-path 1.4s cubic-bezier(.65,0,.35,1) var(--d,0s)}
@@ -114,7 +118,7 @@
 @media (prefers-reduced-motion:reduce){
   .stk{position:relative;transform:none}
   .stk::after{display:none}
-  .js .rise,.js .draw,.js .ab-num,.js .ab-ch-side,.js .ab-cover .cv-l,.js .ab-cover .cv-r,.js .ab-cover .ab-cover-title,.js .ab-cover .header,
+  .js .rise,.js .grow,.js .draw,.js .ab-num,.js .ab-ch-side,.js .ab-cover .cv-l,.js .ab-cover .cv-r,.js .ab-cover .ab-cover-title,.js .ab-cover .header,
   .js .ab-gift .g-card,.js .ab-gift .g-big{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
   [data-zoom] img,[data-px]>img.cover{transform:none!important}
 }

@@ -1,0 +1,54 @@
+/* SOAPHE 서브페이지(전체 제품) — Figma "sub2" (1920px 기준)
+   공통 규칙(.page, .abs, .header, .footer 등)은 style.css에 있습니다. */
+.sb-header{position:relative;height:70px;background:#fff}
+.sb-header h1,.sb-h2{font-weight:400}
+
+/* 공통 상품 카드 */
+.sb-item{display:flex;flex-direction:column;gap:18px}
+.sb-item.w452,.sb-item.w410,.sb-item.w417{gap:20px}
+.w452{width:452px}.w410{width:410px}.w417{width:417px}
+.sb-ph{position:relative;overflow:hidden;background:#dcdcdc;flex:none}
+.sb-info{display:flex;justify-content:space-between;align-items:flex-start;font-size:20px;line-height:1.4;letter-spacing:-.4px;color:#000;white-space:nowrap}
+.sb-info.end{align-items:flex-end}
+.sb-info>div{display:flex;flex-direction:column;gap:6px}
+.sb-info .g{color:#777}
+.sb-grid{display:flex;align-items:flex-start}
+.sb-row{display:flex;justify-content:space-between;align-items:center}
+.sb-h2{font-size:24px;line-height:25.5px;color:#22201d}
+.sb-desc{font-size:16px;line-height:26px;color:#495057;white-space:nowrap}
+.sb-more{font-size:16px;line-height:26px;color:#495057;text-decoration:underline;text-decoration-thickness:from-font;white-space:nowrap}
+
+/* Signature Sets */
+.sb-sig{padding:200px 80px 150px;height:1558px;background:#fff}
+.sb-sig-head h1{font-size:32px;font-weight:500;line-height:25.5px;color:#495057}
+.sb-sig-head p{margin-top:60px;font-size:16px;line-height:25.5px;color:#495057;white-space:nowrap}
+.sb-sig-row{display:flex;justify-content:space-between;align-items:center;margin-top:200px}
+.sb-best-top{left:17px;top:11px;width:586px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:20px;line-height:1.4;letter-spacing:-.4px}
+.sb-rate{display:flex;align-items:center}
+.sb-cart{left:30.5px;top:689px;width:560px;padding:16px 0;background:#fff;border-radius:4px;text-align:center;font-size:20px;line-height:1.4;letter-spacing:-.4px;color:#000}
+
+/* All Products + 필터 */
+.sb-all{padding:200px 0 100px;height:717px;background:#fff}
+.sb-all-head{display:flex;justify-content:space-between;align-items:flex-start;padding:0 80px}
+.sb-all-head h2{font-size:24px;font-weight:500;line-height:25.5px;color:#495057}
+.sb-all-head p{font-size:15px;line-height:25.5px;color:#495057;white-space:nowrap}
+.sb-bar{display:flex;justify-content:space-between;align-items:center;padding:40px 80px;background:#fff;font-size:20px;line-height:1.4;letter-spacing:-.4px;color:#777;white-space:nowrap}
+.sb-all-head+.sb-bar{margin-top:150px}
+.sb-bar.gray{background:#ededed}
+.sb-tabs{display:flex;gap:50px}
+.sb-tabs .on{color:#000}
+.sb-tool{display:flex;align-items:center;gap:4px}
+.sb-tool img{display:block}
+
+/* Object trays / Soaps */
+.sb-sec{padding:150px 80px;background:#fff}
+.sb-soaps{position:relative;height:947px;margin-top:100px}
+
+/* Sets */
+.sb-sets{padding:150px 80px 200px;height:2412px;background:#fff}
+.sb-legend{list-style:none;display:flex;flex-direction:column;gap:20px;font-size:16px;line-height:25.5px;color:#495057;white-space:nowrap}
+.sb-sigtitle{font-size:24px;line-height:1.4;letter-spacing:-.48px;color:#000;white-space:nowrap}
+.sb-giftset{display:flex;flex-direction:column;align-items:flex-start}
+.sb-giftset .t{font-size:24px;line-height:1.4;letter-spacing:-.48px;color:#000}
+.sb-giftset .d{margin-top:30px;width:521px;font-size:15px;line-height:25.5px;color:#495057}
+.sb-giftset .u{margin-top:107px;font-size:16px;line-height:26px;color:#22201d}

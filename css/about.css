@@ -1,0 +1,48 @@
+/* SOAPHE 브랜드 소개 페이지 — Figma "브랜드 소개 수정" (1920px 기준)
+   공통 규칙(.page, .abs, .header, .footer 등)은 style.css에 있습니다. */
+
+/* 01 Cover */
+.ab-cover{height:1080px;background:#fff}
+.ab-cover-title{left:159px;top:809px;font-family:Gotu,serif;font-size:96px;line-height:normal;color:#fff}
+
+/* 02 Story */
+.ab-story{height:1200px;background:#fff}
+.ab-story-txt{left:81px;top:212px;width:243px;display:flex;flex-direction:column;gap:18px}
+.ab-story-txt .k{font-size:14px;color:#414141}
+.ab-story-txt .t{font-size:20px;color:#333;letter-spacing:.8px}
+.ab-story-body{left:81px;top:414px;width:319px;transform:translateY(-50%);font-size:16px;line-height:1.8;letter-spacing:-.16px;color:#323232;text-align:justify}
+.ab-story-foot{left:80px;top:1003px;font-size:16px;font-weight:300;line-height:1.5;color:#ccc7bf}
+
+/* Chapter band (사진 위 번호 + 문구) */
+.ab-band{height:648px;background:#fff}
+.ab-num{top:223px;font-size:64px;font-weight:100;line-height:normal;color:#e4dccf;white-space:nowrap}
+.ab-band-txt{top:366px;display:flex;flex-direction:column;gap:18px;color:#e4dccf;white-space:nowrap}
+.ab-band-txt .k{font-size:14px}
+.ab-band-txt .t{font-size:20px;letter-spacing:.8px}
+
+/* Chapter 본문 (작은 사진 + 큰 사진 위 문구) */
+.ab-ch{height:1200px;background:#e7e0ce}
+.ab-ch-side{top:0;height:1200px;overflow:hidden}
+.ab-ch-txt{top:569px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;color:#e4dccf;font-size:16px;white-space:nowrap}
+.ab-ch-txt .m{font-weight:500;line-height:30px}
+.ab-wide{height:1117px}
+
+/* 09 Gift */
+.ab-gift{height:1200px;background:#fff}
+.ab-gift-head{left:100px;top:90px;width:682px;display:flex;justify-content:space-between;align-items:flex-end}
+.ab-gift-head .k{font-size:14px;color:#414141;line-height:29px}
+.ab-gift-head .t{font-size:20px;color:#333;line-height:29px;margin-top:18px}
+.ab-gift-body{left:311px;top:829px;width:473px;transform:translateY(-50%);font-size:16px;line-height:1.8;color:#666;white-space:nowrap}
+
+/* 10 Visit */
+.ab-visit{height:1452px;background:#e7e0ce}
+.ab-visit-tex{mix-blend-mode:darken}
+/* 회전된 갈색 면 + 종이 질감 (Figma: 갈색 사각형·종이 이미지 multiply) */
+.ab-visit-dark{left:0;top:0;width:1920px;height:1452px;background:#3a2414;mix-blend-mode:multiply;
+  clip-path:polygon(660px 0,1920px 0,1920px 945px,1639px 900px,560px 720px);filter:drop-shadow(0 -10px 50px #483829)}
+.ab-visit-paper{left:543px;top:-1px;width:1378px;height:952px;mix-blend-mode:multiply;opacity:.35}
+.ab-visit-title{left:743px;top:218.5px;transform:translateY(-50%);font-family:"Alex Brush",cursive;font-size:60px;line-height:normal;color:#fff}
+.ab-visit-shop{left:281px;top:299px;width:1358px;height:764px;object-fit:cover}
+.ab-visit-txt{top:1106px;display:flex;flex-direction:column;gap:40px;align-items:center;text-align:center;font-size:16px;line-height:1.8;letter-spacing:-.32px;color:#4d4a45}
+.ab-visit-txt.script{font-family:"Alex Brush",cursive}
+.ab-visit-txt .u{line-height:normal}

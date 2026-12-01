@@ -52,3 +52,61 @@
 .sb-giftset .t{font-size:24px;line-height:1.4;letter-spacing:-.48px;color:#000}
 .sb-giftset .d{margin-top:30px;width:521px;font-size:15px;line-height:25.5px;color:#495057}
 .sb-giftset .u{margin-top:107px;font-size:16px;line-height:26px;color:#22201d}
+
+/* ================= Interaction & Motion =================
+   .js 클래스가 있을 때만 숨겼다가 등장. 요소마다 화면에 들어오면 .in → 재생,
+   화면 밖으로 완전히 나가면 초기화 → 다시 들어오면 또 재생 (메인·브랜드 소개와 같은 규칙) */
+
+/* 상단바: 화면 위에 고정, 아래로 스크롤하면 숨고 위로 올리면 다시 나타남 */
+.sb-header{position:sticky;top:0;z-index:30;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .8s ease-out}
+.sb-header.hide{transform:translateY(-100%)}
+.js .sb-header:not(.ready){opacity:0}
+
+/* 공통 등장 */
+.js .rise{opacity:0;transform:translateY(32px)}
+.rise.in{opacity:1;transform:none;transition:opacity .9s ease-out var(--d,0s),transform 1s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.js .from-l{opacity:0;transform:translateX(-90px)}
+.js .from-r{opacity:0;transform:translateX(90px)}
+.from-l.in,.from-r.in{opacity:1;transform:none;transition:opacity 1s ease-out var(--d,0s),transform 1.2s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.js .wipe{clip-path:inset(0 100% 0 0)}
+.wipe.in{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1) .2s}
+
+/* 상품 카드 호버: 사진 살짝 확대 */
+.sb-ph img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.sb-item:hover .sb-ph>img,.sb-item:focus-visible .sb-ph>img{transform:scale(1.05)}
+.sb-item{cursor:pointer}
+.sb-item:focus-visible{outline:1px solid #22201d;outline-offset:6px}
+
+/* Signature Sets: 기본은 세 카드 같은 크기(466×578), 마우스를 올린 카드만 625×782로 커짐 */
+.sb-sig-row{min-height:871px}
+.sb-sig-card,.sb-sig-card.rise.in{width:466px;transition:width .7s cubic-bezier(.22,1,.36,1),opacity .9s ease-out var(--d,0s),transform 1s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.sb-sig-card .sb-ph{height:578px;transition:height .7s cubic-bezier(.22,1,.36,1)}
+.sb-sig-card.on,.sb-sig-card.rise.in.on{width:625px}
+.sb-sig-card.on .sb-ph{height:782px}
+.sb-sig-card.on .sb-ph>img{transform:none}
+.sb-best-top{right:17px;width:auto}
+.sb-cart{right:30.5px;width:auto;top:auto;bottom:33px;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.sb-sig-card.on .sb-cart{opacity:1;transform:none;transition-delay:.25s}
+/* 후기 별점: 두 번째(Best) 카드는 항상, 나머지 두 카드는 커졌을 때만 */
+.sb-rate.hov{opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.sb-sig-card.on .sb-rate.hov{opacity:1;transform:none;transition-delay:.25s}
+
+/* 필터 탭: 선택한 탭 아래 밑줄이 미끄러지듯 이동 */
+.sb-tabs{position:relative}
+.sb-tabs button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:#777;cursor:pointer;transition:color .3s}
+.sb-tabs button.on,.sb-tabs button:hover{color:#000}
+.sb-tabs button:focus-visible{outline:1px solid #22201d;outline-offset:4px}
+.sb-tab-line{position:absolute;left:0;bottom:-6px;height:1px;width:0;background:#000;transition:transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)}
+
+/* Sets: 카드에 마우스를 올리면 오른쪽 구성 설명 줄 강조 */
+.sb-legend li,.sb-legend li.rise.in{transition:color .3s,opacity .9s ease-out var(--d,0s),transform 1s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.sb-legend li.lit{color:#000}
+
+/* 스크롤 줌 ([7] Warmth Gift Set 사진) */
+[data-zoom] img{transform:scale(var(--s,1))}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rise,.js .from-l,.js .from-r,.js .wipe,.js .sb-header:not(.ready){opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .sb-sig-card,.sb-sig-card .sb-ph,.sb-ph img,.sb-cart,.sb-tab-line{transition:none!important}
+  [data-zoom] img{transform:none!important}
+}

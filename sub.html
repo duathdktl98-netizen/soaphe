@@ -14,7 +14,7 @@
 <body>
 <div class="page" id="page">
 
-<header class="header dark sb-header">
+<header class="header dark sb-header" id="hdr">
   <a class="logo-link" href="index.html" aria-label="SOAPHE 메인으로"><img class="logo-img" src="assets/logo-dark.svg" alt="SOAPHE" style="height:25px;width:auto"></a>
   <nav class="nav rb nw">
     <a href="about.html">About</a><a href="sub.html" aria-current="page" style="font-size:13.3px">All</a><span class="quiz">Quiz</span>
@@ -22,49 +22,55 @@
 </header>
 
 <!-- SIGNATURE SETS -->
-<section class="sb-sig">
+<section class="sb-sig" data-sec>
   <div class="sb-sig-head">
-    <h1>Signature Sets</h1>
-    <p>소피의 비누와 오브제가 만나 완성한 세 가지 시그니처 세트.<br>서로 다른 소재와 향의 조화로 일상의 공간에 특별한 감각을 더해보세요.</p>
+    <h1 class="rise">Signature Sets</h1>
+    <p class="rise" style="--d:.12s">소피의 비누와 오브제가 만나 완성한 세 가지 시그니처 세트.<br>서로 다른 소재와 향의 조화로 일상의 공간에 특별한 감각을 더해보세요.</p>
   </div>
-  <div class="sb-sig-row">
-    <article class="sb-item" style="width:466px">
-      <div class="sb-ph" style="height:578px"><img class="cover" src="assets/sb-sig1.jpg" alt=""></div>
-      <div class="sb-info"><div><p>Signature Arch Set</p><p class="g">signature arch tray + pure soap</p></div><p>35,000원</p></div>
-    </article>
-    <article class="sb-item sb-best" style="width:625px;height:871px;justify-content:space-between">
-      <div class="sb-ph" style="height:782px"><img class="cover" src="assets/sb-sig2.jpg" alt="">
-        <div class="abs sb-best-top"><span>Best</span><span class="sb-rate"><img src="assets/ic-star.png" alt="" width="24" height="24">4.9(50)</span></div>
+  <div class="sb-sig-row" id="sigRow">
+    <article class="sb-item sb-sig-card rise" tabindex="0">
+      <div class="sb-ph"><img class="cover" src="assets/sb-sig1.jpg" alt="">
+        <div class="abs sb-best-top"><span></span><span class="sb-rate hov"><img src="assets/ic-star.png" alt="" width="24" height="24">4.8(32)</span></div>
         <span class="abs sb-cart">Add to cart</span>
       </div>
-      <div class="sb-info"><div><p style="color:#22201e;line-height:29.7px">White Porcelain Fold Set</p><p class="g">white porcelain tray + hinoki soap</p></div><p>35,000원</p></div>
+      <div class="sb-info"><div><p class="nm">Signature Arch Set</p><p class="g">signature arch tray + pure soap</p></div><p>35,000원</p></div>
     </article>
-    <article class="sb-item" style="width:466px">
-      <div class="sb-ph" style="height:578px"><img class="cover" src="assets/sb-sig3.jpg" alt=""></div>
-      <div class="sb-info"><div><p>Fluted Halo Set</p><p class="g">glass tray + fresh yuja soap</p></div><p>35,000원</p></div>
+    <article class="sb-item sb-sig-card rise" tabindex="0" style="--d:.15s">
+      <div class="sb-ph"><img class="cover" src="assets/sb-sig2.jpg" alt="">
+        <div class="abs sb-best-top"><span>Best</span><span class="sb-rate hov"><img src="assets/ic-star.png" alt="" width="24" height="24">4.9(50)</span></div>
+        <span class="abs sb-cart">Add to cart</span>
+      </div>
+      <div class="sb-info"><div><p class="nm" style="color:#22201e">White Porcelain Fold Set</p><p class="g">white porcelain tray + hinoki soap</p></div><p>35,000원</p></div>
+    </article>
+    <article class="sb-item sb-sig-card rise" tabindex="0" style="--d:.3s">
+      <div class="sb-ph"><img class="cover" src="assets/sb-sig3.jpg" alt="">
+        <div class="abs sb-best-top"><span></span><span class="sb-rate hov"><img src="assets/ic-star.png" alt="" width="24" height="24">4.7(27)</span></div>
+        <span class="abs sb-cart">Add to cart</span>
+      </div>
+      <div class="sb-info"><div><p class="nm">Fluted Halo Set</p><p class="g">glass tray + fresh yuja soap</p></div><p>35,000원</p></div>
     </article>
   </div>
 </section>
 
 <!-- ALL PRODUCTS + FILTER -->
-<section class="sb-all">
+<section class="sb-all" data-sec>
   <div class="sb-all-head">
-    <h2>All Products</h2>
-    <p>비누와 오브제를 함께 담은 세트부터, 향으로 일상을 채우는 비누와 공간에 오래 남는 오브제 트레이까지.<br>당신의 일상과 취향에 맞는 형태를 만나보세요.</p>
+    <h2 class="rise">All Products</h2>
+    <p class="rise" style="--d:.12s">비누와 오브제를 함께 담은 세트부터, 향으로 일상을 채우는 비누와 공간에 오래 남는 오브제 트레이까지.<br>당신의 일상과 취향에 맞는 형태를 만나보세요.</p>
   </div>
   <div class="sb-bar">
-    <div class="sb-tabs"><span class="on">All(15)</span><span>Object Tray(3)</span><span>Soap(5)</span><span>Set(7)</span></div>
+    <div class="sb-tabs" id="tabs" role="tablist"><button type="button" class="on" aria-selected="true">All(15)</button><button type="button">Object Tray(3)</button><button type="button">Soap(5)</button><button type="button">Set(7)</button><i class="sb-tab-line" aria-hidden="true"></i></div>
     <span class="sb-tool"><img src="assets/ic-tune.png" alt="" width="20" height="20">Filter</span>
   </div>
-  <div class="sb-bar gray">
+  <div class="sb-bar gray wipe">
     <span style="color:#000">Viewing all 25 products</span>
     <span class="sb-tool"><img src="assets/ic-refresh.png" alt="" width="20" height="20">Reset</span>
   </div>
 </section>
 
 <!-- OBJECT TRAYS -->
-<section class="sb-sec" style="height:987px">
-  <h2 class="sb-h2">Object trays</h2>
+<section class="sb-sec" data-sec data-stagger style="height:987px">
+  <h2 class="sb-h2 rise">Object trays</h2>
   <p class="sb-desc" style="margin-top:90px">화강석의 단단함, 백자의 은은함, 유리의 맑은 투명함.<br>당신의 공간과 취향에 어울리는 소재를 선택해 보세요.</p>
   <div class="sb-row" style="margin-top:120px">
     <div class="sb-grid" style="gap:60px">
@@ -77,8 +83,8 @@
 </section>
 
 <!-- SOAPS -->
-<section class="sb-sec" style="height:1373px">
-  <h2 class="sb-h2">Soaps</h2>
+<section class="sb-sec" data-sec data-stagger style="height:1373px">
+  <h2 class="sb-h2 rise">Soaps</h2>
   <div class="sb-soaps">
     <div class="abs sb-row" style="left:0;top:0;width:1761px">
       <div class="sb-grid" style="gap:60px">
@@ -99,38 +105,38 @@
 </section>
 
 <!-- SETS -->
-<section class="sb-sets">
-  <h2 class="sb-h2">Sets</h2>
-  <p class="sb-desc" style="margin-top:43px;font-size:15px;line-height:25.5px;color:#666">서로 다른 향을 함께 경험하는 비누와 공간의 분위기를 완성하는 오브제까지.<br>당신의 일상과 취향에 맞는 조합을 찾아보세요.</p>
+<section class="sb-sets" data-sec>
+  <h2 class="sb-h2 rise">Sets</h2>
+  <p class="sb-desc rise" style="--d:.12s;margin-top:43px;font-size:15px;line-height:25.5px;color:#666">서로 다른 향을 함께 경험하는 비누와 공간의 분위기를 완성하는 오브제까지.<br>당신의 일상과 취향에 맞는 조합을 찾아보세요.</p>
 
   <div class="sb-row" style="margin-top:285px;align-items:flex-start">
     <div class="sb-grid" style="gap:40px">
-      <article class="sb-item w417"><div class="sb-ph" style="height:335px"><img class="cover" src="assets/sb-set1.jpg" alt=""></div><div class="sb-info"><p>[1] Day &amp; Night Duo</p><p>22,000원</p></div></article>
-      <article class="sb-item w417"><div class="sb-ph" style="height:335px"><img class="cover" src="assets/sb-set2.jpg" alt=""></div><div class="sb-info"><p>[2] Pure &amp; Relief Duo</p><p>22,000원</p></div></article>
-      <article class="sb-item w417"><div class="sb-ph" style="height:335px"><img class="cover" src="assets/sb-set3.jpg" alt=""></div><div class="sb-info"><p>[3] Soap Discovery Set</p><p>22,000원</p></div></article>
+      <article class="sb-item w417 rise sb-setcard" data-k="0" style="--d:0.00s"><div class="sb-ph" style="height:335px"><img class="cover" src="assets/sb-set1.jpg" alt=""></div><div class="sb-info"><p>[1] Day &amp; Night Duo</p><p>22,000원</p></div></article>
+      <article class="sb-item w417 rise sb-setcard" data-k="1" style="--d:0.15s"><div class="sb-ph" style="height:335px"><img class="cover" src="assets/sb-set2.jpg" alt=""></div><div class="sb-info"><p>[2] Pure &amp; Relief Duo</p><p>22,000원</p></div></article>
+      <article class="sb-item w417 rise sb-setcard" data-k="2" style="--d:0.30s"><div class="sb-ph" style="height:335px"><img class="cover" src="assets/sb-set3.jpg" alt=""></div><div class="sb-info"><p>[3] Soap Discovery Set</p><p>22,000원</p></div></article>
     </div>
-    <ul class="sb-legend">
-      <li style="white-space:pre">[1] fresh yuja  soap + hinoki soap</li>
-      <li>[2] pure soap + warm amber soap</li>
-      <li>[3] mini soap set to discover all scents.</li>
+    <ul class="sb-legend" id="legend">
+      <li class="rise" style="--d:.25s;white-space:pre">[1] fresh yuja  soap + hinoki soap</li>
+      <li class="rise" style="--d:.4s">[2] pure soap + warm amber soap</li>
+      <li class="rise" style="--d:.55s">[3] mini soap set to discover all scents.</li>
     </ul>
   </div>
 
-  <div class="sb-row" style="margin-top:120px">
-    <article class="sb-item w417"><div class="sb-ph" style="height:491px"><img class="cover" src="assets/sb-set4.jpg" alt=""></div><div class="sb-info"><p>[4] Singnature Arch Set</p><p>35,000원</p></div></article>
-    <p class="sb-sigtitle">Soaphe Signature</p>
+  <div class="sb-row sb-sigrow" style="margin-top:120px">
+    <article class="sb-item w417 from-l"><div class="sb-ph" style="height:491px"><img class="cover" src="assets/sb-set4.jpg" alt=""></div><div class="sb-info"><p>[4] Singnature Arch Set</p><p>35,000원</p></div></article>
+    <p class="sb-sigtitle rise" style="--d:.9s">Soaphe Signature</p>
     <div class="sb-grid" style="gap:40px">
-      <article class="sb-item w417"><div class="sb-ph" style="height:491px"><img class="cover" src="assets/sb-set5.jpg" alt=""></div><div class="sb-info"><p>[5] White Porcelain Fold Set</p><p>35,000원</p></div></article>
-      <article class="sb-item w417"><div class="sb-ph" style="height:491px"><img class="cover" src="assets/sb-set6.jpg" alt=""></div><div class="sb-info"><p>[6] Fluted Halo Set</p><p>35,000원</p></div></article>
+      <article class="sb-item w417 from-r" style="--d:.1s"><div class="sb-ph" style="height:491px"><img class="cover" src="assets/sb-set5.jpg" alt=""></div><div class="sb-info"><p>[5] White Porcelain Fold Set</p><p>35,000원</p></div></article>
+      <article class="sb-item w417 from-r" style="--d:.2s"><div class="sb-ph" style="height:491px"><img class="cover" src="assets/sb-set6.jpg" alt=""></div><div class="sb-info"><p>[6] Fluted Halo Set</p><p>35,000원</p></div></article>
     </div>
   </div>
 
-  <div class="sb-grid" style="margin-top:120px;gap:40px;align-items:center">
-    <div class="sb-ph" style="width:821px;height:495px"><img class="cover" src="assets/sb-gift.jpg" alt=""></div>
+  <div class="sb-grid sb-giftrow" style="margin-top:120px;gap:40px;align-items:center">
+    <div class="sb-ph" data-zoom="1.15" style="width:821px;height:495px"><img class="cover" src="assets/sb-gift.jpg" alt=""></div>
     <div class="sb-giftset">
-      <p class="t">[7] Warmth Gift Set</p>
-      <p class="d">소중한 사람의 취향을 떠올리며 비누와 오브제를 직접 골라보세요.<br>당신이 고른 작은 조합이 오래 기억될 따뜻한 선물이 됩니다.</p>
-      <span class="u">선물 구성하기 →</span>
+      <p class="t rise">[7] Warmth Gift Set</p>
+      <p class="d rise" style="--d:.15s">소중한 사람의 취향을 떠올리며 비누와 오브제를 직접 골라보세요.<br>당신이 고른 작은 조합이 오래 기억될 따뜻한 선물이 됩니다.</p>
+      <span class="u rise" style="--d:.3s">선물 구성하기 →</span>
     </div>
   </div>
 </section>
@@ -153,5 +159,6 @@
 
 </div>
 <script src="js/common.js"></script>
+<script src="js/sub.js"></script>
 </body>
 </html>

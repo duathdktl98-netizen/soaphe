@@ -27,7 +27,7 @@
 
   const secs = [...document.querySelectorAll("[data-sec]")];
   if (reduce) {
-    secs.forEach(s => s.classList.add("in"));
+    secs.forEach(s => s.classList.add("in", "img-in"));
     addEventListener("resize", size);
     return;
   }
@@ -57,8 +57,11 @@
     // 등장: 화면에 들어오면 .in / 완전히 덮이거나 화면 아래로 벗어나면 해제 → 다시 보이면 재생
     secs.forEach(s => {
       const r = s.getBoundingClientRect(), c = cov.get(s) || 0;
-      if (r.top >= vh || c >= .98) s.classList.remove("in");
-      else if (r.top < vh * .8) s.classList.add("in");
+      if (r.top >= vh || c >= .98) s.classList.remove("in", "img-in");
+      else {
+        if (r.top < vh * .95) s.classList.add("in");      // 글자: 섹션이 화면에 들어오자마자
+        if (r.top < vh * .5) s.classList.add("img-in");   // 사진: 섹션이 화면 절반쯤 올라왔을 때
+      }
     });
 
     // 사진 줌아웃 (화면 아래에서 올라와 자리 잡을 때까지)

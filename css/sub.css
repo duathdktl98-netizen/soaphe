@@ -18,14 +18,13 @@
 .sb-desc{font-size:16px;line-height:26px;color:#495057;white-space:nowrap}
 .sb-more{font-size:16px;line-height:26px;color:#495057;text-decoration:underline;text-decoration-thickness:from-font;white-space:nowrap}
 
-/* Signature Sets */
-.sb-sig{padding:200px 80px 150px;height:1558px;background:#fff}
-.sb-sig-head h1{font-size:32px;font-weight:500;line-height:25.5px;color:#495057}
-.sb-sig-head p{margin-top:60px;font-size:16px;line-height:25.5px;color:#495057;white-space:nowrap}
-.sb-sig-row{display:flex;justify-content:space-between;align-items:center;margin-top:200px}
-.sb-best-top{left:17px;top:11px;width:586px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:20px;line-height:1.4;letter-spacing:-.4px}
-.sb-rate{display:flex;align-items:center}
-.sb-cart{left:30.5px;top:689px;width:560px;padding:16px 0;background:#fff;border-radius:4px;text-align:center;font-size:20px;line-height:1.4;letter-spacing:-.4px;color:#000}
+/* Best Sellers: 네 카드 395×494, 양끝 정렬 */
+.sb-best{padding:200px 80px 150px;background:#fff}
+.sb-best-head h1{font-size:32px;font-weight:500;line-height:25.5px;color:#495057}
+.sb-best-head p{margin-top:60px;font-size:16px;line-height:25.5px;color:#495057;white-space:nowrap}
+.sb-best-row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:200px}
+.sb-best-card{width:395px}
+.sb-best-card .sb-ph{height:494px}
 
 /* All Products + 필터 */
 .sb-all{padding:200px 0 100px;height:717px;background:#fff}
@@ -34,7 +33,7 @@
 .sb-all-head p{font-size:15px;line-height:25.5px;color:#495057;white-space:nowrap}
 .sb-bar{display:flex;justify-content:space-between;align-items:center;padding:40px 80px;background:#fff;font-size:20px;line-height:1.4;letter-spacing:-.4px;color:#777;white-space:nowrap}
 .sb-all-head+.sb-bar{margin-top:150px}
-.sb-bar.gray{background:#ededed}
+.sb-bar.gray{background:#fffcf5}
 .sb-tabs{display:flex;gap:50px}
 .sb-tabs .on{color:#000}
 .sb-tool{display:flex;align-items:center;gap:4px}
@@ -77,20 +76,6 @@
 .sb-item{cursor:pointer}
 .sb-item:focus-visible{outline:1px solid #22201d;outline-offset:6px}
 
-/* Signature Sets: 기본은 세 카드 같은 크기(466×578), 마우스를 올린 카드만 625×782로 커짐 */
-.sb-sig-row{min-height:871px}
-.sb-sig-card,.sb-sig-card.rise.in{width:466px;transition:width .7s cubic-bezier(.22,1,.36,1),opacity .9s ease-out var(--d,0s),transform 1s cubic-bezier(.22,1,.36,1) var(--d,0s)}
-.sb-sig-card .sb-ph{height:578px;transition:height .7s cubic-bezier(.22,1,.36,1)}
-.sb-sig-card.on,.sb-sig-card.rise.in.on{width:625px}
-.sb-sig-card.on .sb-ph{height:782px}
-.sb-sig-card.on .sb-ph>img{transform:none}
-.sb-best-top{right:17px;width:auto}
-.sb-cart{right:30.5px;width:auto;top:auto;bottom:33px;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-.sb-sig-card.on .sb-cart{opacity:1;transform:none;transition-delay:.25s}
-/* 후기 별점: 두 번째(Best) 카드는 항상, 나머지 두 카드는 커졌을 때만 */
-.sb-rate.hov{opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-.sb-sig-card.on .sb-rate.hov{opacity:1;transform:none;transition-delay:.25s}
-
 /* 필터 탭: 선택한 탭 아래 밑줄이 미끄러지듯 이동 */
 .sb-tabs{position:relative}
 .sb-tabs button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:#777;cursor:pointer;transition:color .3s}
@@ -107,6 +92,6 @@
 
 @media (prefers-reduced-motion:reduce){
   .js .rise,.js .from-l,.js .from-r,.js .wipe,.js .sb-header:not(.ready){opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-  .sb-sig-card,.sb-sig-card .sb-ph,.sb-ph img,.sb-cart,.sb-tab-line{transition:none!important}
+  .sb-ph img,.sb-tab-line{transition:none!important}
   [data-zoom] img{transform:none!important}
 }

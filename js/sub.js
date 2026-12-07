@@ -28,19 +28,6 @@
   requestAnimationFrame(() => hdr.classList.add("ready"));
   let lastY = scrollY;
 
-  // Signature Sets: 마우스 올림 / 키보드 포커스 / 탭 → 그 카드만 커짐, 벗어나면 원래대로
-  const sig = [...document.querySelectorAll(".sb-sig-card")];
-  const activate = c => sig.forEach(x => x.classList.toggle("on", x === c));
-  const reset = () => sig.forEach(x => x.classList.remove("on"));
-  sig.forEach(c => {
-    c.addEventListener("mouseenter", () => activate(c));
-    c.addEventListener("mouseleave", () => { if (!c.contains(document.activeElement)) reset(); });
-    c.addEventListener("focusin", () => activate(c));
-    c.addEventListener("focusout", e => { if (!c.contains(e.relatedTarget) && !c.matches(":hover")) reset(); });
-    c.addEventListener("click", () => activate(c));
-  });
-  document.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" && !e.target.closest(".sb-sig-card")) reset(); });
-
   // 필터 탭: 클릭한 탭으로 밑줄 이동 (실제 상품 거르기 기능은 아직 없음)
   const tabs = document.getElementById("tabs"), line = tabs.querySelector(".sb-tab-line");
   const moveLine = b => { line.style.width = b.offsetWidth + "px"; line.style.transform = `translateX(${b.offsetLeft}px)`; };

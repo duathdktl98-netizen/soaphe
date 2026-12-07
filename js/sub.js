@@ -16,11 +16,19 @@
   const items = document.querySelectorAll(".rise, .from-l, .from-r, .wipe");
   if (reduce) items.forEach(el => el.classList.add("in"));
   else {
+    // .wipe는 clip-path로 완전히 가려져 있어 브라우저가 "안 보임"으로 판단하므로,
+    // 가려지지 않은 부모(.sb-all)를 대신 지켜보고 결과를 .wipe에 적용
+    const proxy = new Map();
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.intersectionRatio >= .15) e.target.classList.add("in");
-      else if (!e.isIntersecting) e.target.classList.remove("in");
+      const el = proxy.get(e.target) || e.target;
+      if (e.intersectionRatio >= .15) el.classList.add("in");
+      else if (!e.isIntersecting) el.classList.remove("in");
     }), {threshold: [0, .15]});
-    items.forEach(el => io.observe(el));
+    items.forEach(el => {
+      const t = el.classList.contains("wipe") ? el.parentElement : el;
+      if (t !== el) proxy.set(t, el);
+      io.observe(t);
+    });
   }
 
   // 상단바: 처음엔 페이드인, 아래로 스크롤하면 숨김 / 위로 올리면 표시
